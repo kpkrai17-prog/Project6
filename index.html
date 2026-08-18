@@ -1,1 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>An Urgent Message For My Precious Girl 🥺❤️</title>
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #feada6 100%);
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --primary: #ff4757;
+      --primary-hover: #ff6b81;
+      --accent: #ffa502;
+      --text-dark: #2f3542;
+      --text-muted: #747d8c;
+      --pink-soft: #ffe0e6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Floating Particles Effect */
+    .particle {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      animation: floatUp 8s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(105vh) scale(0.5) rotate(0deg);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-15vh) scale(1.2) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Slide Deck Container */
+    .deck-container {
+      width: 90%;
+      max-width: 500px;
+      height: 620px;
+      position: relative;
+      perspective: 1000px;
+      z-index: 10;
+    }
+
+    /* Slide Styling & Transitions */
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 35px 25px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.5);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(0.85) rotateY(-15deg);
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1) rotateY(0deg);
+    }
+
+    /* Typography */
+    h1 {
+      color: var(--primary);
+      font-size: 25px;
+      font-weight: 800;
+      margin-bottom: 5px;
+      text-shadow: 0 2px 4px rgba(255, 71, 87, 0.15);
+    }
+
+    p {
+      color: var(--text-dark);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .sub-text {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-bottom: 15px;
+    }
+
+    /* Cat ID Visual Scanner */
+    .cat-scanner {
+      width: 100px;
+      height: 100px;
+      margin: 15px auto;
+      border-radius: 50%;
+      background: var(--pink-soft);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 50px;
+      border: 3px dashed var(--primary);
+      position: relative;
+      animation: pulse 2s infinite;
+    }
+
+    .scan-laser {
+      position: absolute;
+      width: 100%;
+      height: 3px;
+      background: var(--primary);
+      box-shadow: 0 0 8px var(--primary);
+      top: 0;
+      animation: scan 1.5s ease-in-out infinite alternate;
+      border-radius: 2px;
+    }
+
+    @keyframes scan {
+      0% { top: 10%; }
+      100% { top: 85%; }
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.4); }
+      70% { box-shadow: 0 0 0 15px rgba(255, 71, 87, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0); }
+    }
+
+    .pin-box {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid var(--pink-soft);
+      border-radius: 14px;
+      font-size: 20px;
+      text-align: center;
+      letter-spacing: 6px;
+      outline: none;
+      margin: 10px 0;
+      transition: all 0.3s;
+    }
+
+    .pin-box:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 10px rgba(255, 71, 87, 0.2);
+    }
+
+    /* Buttons & Navigation */
+    .btn {
+      background: linear-gradient(45deg, var(--primary), var(--primary-hover));
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 6px 18px rgba(255, 71, 87, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(255, 71, 87, 0.45);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      margin-top: auto;
+    }
+
+    .btn-secondary {
+      background: #e0e0e0;
+      color: var(--text-dark);
+      box-shadow: none;
+    }
+
+    .btn-secondary:hover {
+      background: #d5d5d5;
+      box-shadow: none;
+    }
+
+    /* Forgiveness Prank Container */
+    .forgive-container {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    #noBtn {
+      position: absolute;
+      width: 160px;
+      background: #747d8c;
+      color: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: all 0.15s ease-out;
+    }
+
+    /* Content Cards & Frame */
+    .card-box {
+      background: white;
+      border-radius: 18px;
+      padding: 18px;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--pink-soft);
+      margin: auto 0;
+    }
+
+    .image-frame {
+      width: 100%;
+      height: 220px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      margin: 10px 0;
+      position: relative;
+    }
+
+    .image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .image-frame:hover img {
+      transform: scale(1.08);
+    }
+
+    /* Progress Tracker Dots */
+    .progress-bar {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pink-soft);
+      transition: all 0.3s;
+    }
+
+    .dot.active-dot {
+      width: 24px;
+      border-radius: 10px;
+      background: var(--primary);
+    }
+
+    /* Love Meter Bar */
+    .love-meter-bg {
+      width: 100%;
+      height: 22px;
+      background: #ffe0e6;
+      border-radius: 12px;
+      overflow: hidden;
+      margin: 10px 0;
+      border: 1px solid var(--primary);
+    }
+
+    .love-meter-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #ff4757, #ff6b81);
+      animation: pulseGlow 1.5s infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      0% { opacity: 0.85; }
+      100% { opacity: 1; filter: drop-shadow(0 0 8px #ff4757); }
+    }
+
+    /* Error Message */
+    .error-text {
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 5px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Background Particles -->
+  <div id="particles"></div>
+
+  <!-- Main Slide Deck Container -->
+  <div class="deck-container" id="tiltContainer">
+
+    <!-- SLIDE 0: The Apology & Runaway Button -->
+    <div class="slide active" id="slide-0">
+      <div>
+        <h1>I Am So Sorry... 🥺</h1>
+        <p class="sub-text">Please hear me out first!</p>
+      </div>
+
+      <div class="card-box">
+        <p style="font-size: 32px; margin-bottom: 5px;">💔</p>
+        <p>
+          I hate that I upset you or made you feel bad. You mean the entire world to me, and making things right with you is my top priority!
+        </p>
+      </div>
+
+      <p style="font-weight: 700; color: var(--primary); margin-top: 10px;">
+        Will you please forgive me? 🙏
+      </p>
+
+      <div class="forgive-container" id="forgiveBox">
+        <button class="btn" style="width: 200px; z-index: 2;" onclick="forgivenSuccess()">I Forgive You ❤️</button>
+        <button class="btn" id="noBtn" onmouseover="dodgeButton()" onclick="dodgeButton()">I'm Still Mad 😤</button>
+      </div>
+    </div>
+
+    <!-- SLIDE 1: Cat Security Lock (Passcode: 1412) -->
+    <div class="slide" id="slide-1">
+      <div>
+        <h1>Cat Verification 🐱</h1>
+        <p class="sub-text">Meow-ID Passcode System</p>
+      </div>
+
+      <div style="width: 100%;">
+        <div class="cat-scanner">
+          🐱
+          <div class="scan-laser"></div>
+        </div>
+        <p style="font-size: 13px; color: var(--primary); font-weight: 600; margin-bottom: 10px;">
+          ⚠️ Verification Required: Secret Kitty Password Needed!
+        </p>
+        <p class="sub-text">Enter your 4-digit secret passcode:</p>
+        <input type="password" id="pinInput" class="pin-box" maxlength="4" placeholder="••••">
+        <div class="error-text" id="errorText">Incorrect Passcode! Try 1412 😉</div>
+      </div>
+
+      <button class="btn" onclick="unlockDeck()">Unlock My Heart 🔑</button>
+    </div>
+
+    <!-- SLIDE 2: How Much I Love You -->
+    <div class="slide" id="slide-2">
+      <h1>Access Granted! 🎉</h1>
+      <p class="sub-text">Welcome to your secret place</p>
+
+      <div class="card-box" style="background: linear-gradient(135deg, #fff0f3, #ffffff);">
+        <p style="font-size: 28px; margin-bottom: 8px;">❤️</p>
+        <h2 style="color: var(--primary); font-size: 18px; margin-bottom: 10px;">How Much I Love You</h2>
+        <p>
+          If loving you was a job, I'd be the most dedicated worker in the universe! You aren't just my favorite person—you're my comfort zone, my happiest thought, and the absolute best part of my life.
+        </p>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn" onclick="nextSlide()">Let's Continue ✨</button>
+      </div>
+      <div class="progress-bar"><div class="dot active-dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+    </div>
+
+    <!-- SLIDE 3: Special Lines For Her -->
+    <div class="slide" id="slide-3">
+      <h1>Just For You... 💌</h1>
+      <p class="sub-text">A few lines straight from my heart</p>
+
+      <div class="card-box" style="border-left: 4px solid var(--primary); text-align: left;">
+        <p style="font-style: italic; font-size: 15px; color: #333;">
+          "In a world full of noise, your voice is my favorite comfort.<br><br>
+          You bring magic into ordinary moments, butterflies to my stomach, and brightness wherever you go."
+        </p>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="prevSlide()">Back</button>
+        <button class="btn" onclick="nextSlide()">Next ➡️</button>
+      </div>
+      <div class="progress-bar"><div class="dot"></div><div class="dot active-dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+    </div>
+
+    <!-- SLIDE 4: Cute Cat Picture -->
+    <div class="slide" id="slide-4">
+      <h1>Soft & Cute 🐱</h1>
+      <p class="sub-text">Reminds me of someone...</p>
+
+      <div class="image-frame">
+        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80" alt="Cute Kitten">
+      </div>
+
+      <div class="card-box" style="padding: 10px;">
+        <p style="font-weight: 600;">Adorable, soft, and occasionally dramatic... just like you! 🐾</p>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="prevSlide()">Back</button>
+        <button class="btn" onclick="nextSlide()">Next 🦋</button>
+      </div>
+      <div class="progress-bar"><div class="dot"></div><div class="dot"></div><div class="dot active-dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+    </div>
+
+    <!-- SLIDE 5: Butterfly Picture -->
+    <div class="slide" id="slide-5">
+      <h1>Pretty & Graceful 🦋</h1>
+      <p class="sub-text">Floating through my thoughts</p>
+
+      <div class="image-frame">
+        <img src="https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?auto=format&fit=crop&w=600&q=80" alt="Butterfly">
+      </div>
+
+      <div class="card-box" style="padding: 10px;">
+        <p style="font-weight: 600;">Full of vibrant beauty, effortlessly making everything around you brighter. ✨</p>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="prevSlide()">Back</button>
+        <button class="btn" onclick="nextSlide()">Next ➡️</button>
+      </div>
+      <div class="progress-bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot active-dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+    </div>
+
+    <!-- SLIDE 6: Describing Her Eyes, Lips & Face -->
+    <div class="slide" id="slide-6">
+      <h1>✨ Everything About You</h1>
+      <p class="sub-text">Official Feature Report</p>
+
+      <div class="card-box" style="margin-bottom: 8px; text-align: left; padding: 12px;">
+        <h3 style="color: var(--primary); font-size: 14px;">👀 Your Eyes</h3>
+        <p style="font-size: 12px;">They carry so much warmth, light, and a touch of magic I could get lost in forever.</p>
+      </div>
+
+      <div class="card-box" style="margin-bottom: 8px; text-align: left; padding: 12px;">
+        <h3 style="color: var(--primary); font-size: 14px;">💋 Your Lips</h3>
+        <p style="font-size: 12px;">Your smile instantly brightens my dullest days. Seeing you happy is my favorite sight.</p>
+      </div>
+
+      <div class="card-box" style="text-align: left; padding: 12px;">
+        <h3 style="color: var(--primary); font-size: 14px;">👑 Your Beautiful Face</h3>
+        <p style="font-size: 12px;">A absolute masterpiece! Truly effortless and breathtaking in every single way.</p>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="prevSlide()">Back</button>
+        <button class="btn" onclick="nextSlide()">One more thing... ✨</button>
+      </div>
+      <div class="progress-bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot active-dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+    </div>
+
+    <!-- SLIDE 7: How Precious She Is -->
+    <div class="slide" id="slide-7">
+      <h1>💎 How Precious You Are</h1>
+      <p class="sub-text">A constant reminder</p>
+
+      <div class="card-box" style="background: linear-gradient(135deg, #ffeaa7, #fab1a0);">
+        <p style="font-size: 26px; margin-bottom: 5px;">🌟</p>
+        <p style="font-size: 14px; color: #2d3436; font-weight: 500;">
+          You are rare, irreplaceable, and deeply precious to me. Every moment with you is something I treasure, and losing your smile is the last thing I ever want.
+        </p>
+      </div>
+
+      <p style="font-weight: 700; color: var(--primary); font-size: 15px;">
+        You're my absolute world! ❤️
+      </p>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="prevSlide()">Back</button>
+        <button class="btn" onclick="nextSlide()">Proof of Love 💖</button>
+      </div>
+      <div class="progress-bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot active-dot"></div><div class="dot"></div><div class="dot"></div></div>
+    </div>
+
+    <!-- SLIDE 8: How Much I Love Her (Final Proof Slide) -->
+    <div class="slide" id="slide-8">
+      <h1>💖 How Much I Love You</h1>
+      <p class="sub-text">Scientific & Emotional Proof</p>
+
+      <div class="card-box">
+        <p style="font-size: 14px; font-weight: 600; color: var(--primary);">Official Love Level Calculator:</p>
+        <div class="love-meter-bg">
+          <div class="love-meter-fill"></div>
+        </div>
+        <p style="font-size: 13px; font-weight: bold; color: var(--text-dark);">
+          Result: OVERFLOWING! (Infinity / 100)
+        </p>
+      </div>
+
+      <div class="card-box" style="margin-top: 10px; padding: 12px;">
+        <p style="font-size: 13px;">
+          I love you more than words, websites, or code could ever express! 🥰
+        </p>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="prevSlide()">Back</button>
+        <button class="btn" onclick="triggerCelebration()">Celebrate Us! 🥳🎉</button>
+      </div>
+      <div class="progress-bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot active-dot"></div></div>
+    </div>
+
+  </div>
+
+  <script>
+    let currentSlide = 0;
+    const totalSlides = 9;
+
+    // Create Floating Background Particles
+    function createParticles() {
+      const container = document.getElementById('particles');
+      const symbols = ['💖', '✨', '🌸', '🦋', '💕', '🐱', '🥺'];
+      
+      for (let i = 0; i < 20; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        p.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.animationDelay = Math.random() * 8 + 's';
+        p.style.fontSize = (Math.random() * 15 + 15) + 'px';
+        container.appendChild(p);
+      }
+    }
+    createParticles();
+
+    // Dodge Button Functionality for "I'm Still Mad"
+    function dodgeButton() {
+      const btn = document.getElementById('noBtn');
+      const box = document.getElementById('forgiveBox');
+      
+      const maxX = box.clientWidth - btn.clientWidth;
+      const maxY = box.clientHeight - btn.clientHeight;
+
+      const randomX = Math.floor(Math.random() * maxX) - (maxX / 2);
+      const randomY = Math.floor(Math.random() * maxY) - (maxY / 2);
+
+      btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+    }
+
+    // "I Forgive You" Action
+    function forgivenSuccess() {
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+      nextSlide();
+    }
+
+    // Password Check Functionality (Passcode: 1412)
+    function unlockDeck() {
+      const pin = document.getElementById('pinInput').value;
+      const errorText = document.getElementById('errorText');
+
+      if (pin === "1412") {
+        confetti({
+          particleCount: 100,
+          spread: 80,
+          origin: { y: 0.6 }
+        });
+        nextSlide();
+      } else {
+        errorText.style.display = 'block';
+        document.getElementById('pinInput').value = '';
+      }
+    }
+
+    // Allow Enter key for password entry
+    document.getElementById('pinInput').addEventListener('keyup', function(e) {
+      if (e.key === 'Enter') unlockDeck();
+    });
+
+    // Navigation Controls
+    function showSlide(index) {
+      const slides = document.querySelectorAll('.slide');
+      slides.forEach((slide, i) => {
+        slide.classList.remove('active');
+        if (i === index) {
+          slide.classList.add('active');
+        }
+      });
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        currentSlide++;
+        showSlide(currentSlide);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 2) { // Prevents going back past the password screen
+        currentSlide--;
+        showSlide(currentSlide);
+      }
+    }
+
+    // Confetti Explosion Effect
+    function triggerCelebration() {
+      confetti({
+        particleCount: 180,
+        spread: 100,
+        origin: { y: 0.5 },
+        colors: ['#ff4757', '#ffa502', '#ff6b81', '#ffffff']
+      });
+    }
+
+    // Interactive 3D Card Tilt Effect on Mouse Move
+    const tiltContainer = document.getElementById('tiltContainer');
+    document.addEventListener('mousemove', (e) => {
+      const xAxis = (window.innerWidth / 2 - e.pageX) / 30;
+      const yAxis = (window.innerHeight / 2 - e.pageY) / 30;
+      tiltContainer.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+    });
+  </script>
+</body>
+</html>
 
